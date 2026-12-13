@@ -1,0 +1,2 @@
+"Method","reps","p","Sg_F1_mean","FP_mean","FN_mean","Exact_Sg_Rate","Full_L2_mean","Comm_L2_mean","Cov_95_Marg","CI_Len_mean","Cov_95_SCB","elapsed_sec"
+"R_DSHP",100,200,1,0,0,1,0.0726668971555868,0.0255092904963536,0.9475,0.111282239335918,0.97,11.601

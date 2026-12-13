@@ -1,0 +1,50 @@
+name: DSHP Verification CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify-python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package in editable mode (pure-NumPy & fast fallback check)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run 15 unit tests + Proposition 1 (100 seeds) + rank-deficient QR
+        run: |
+          python tests/verify_unified_core.py
+
+      - name: Run offline Nadeau-Bengio compliance check
+        run: |
+          python experiments/run_offline_compliance.py
+
+      - name: Verify README quickstart snippet
+        run: |
+          python - << 'EOF'
+          import pathlib, re
+          readme = pathlib.Path("README.md").read_text(encoding="utf-8")
+          m = re.search(r"```python\n(.*?)```", readme, re.S)
+          assert m, "README Python quickstart block missing"
+          ns = {}
+          exec(m.group(1), ns)
+          assert ns["res"].S_g_hat.tolist() == [0, 1, 2]
+          assert 3 in ns["res"].U_hat.tolist()
+          print("CI quickstart verified:", ns["res"].S_g_hat.tolist())
+          EOF

@@ -1,0 +1,44 @@
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# R artifacts
+.Rhistory
+.RData
+.Rproj.user/
+
+# Runtime logs & LaTeX intermediate build files
+logs/
+experiments/pdf_build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# Large external datasets (e.g., 1.2 GB raw GTEx matrices)
+external_data/*
+!external_data/README.md
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

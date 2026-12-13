@@ -1,0 +1,5 @@
+Scenario,Method,reps,p,F1_or_ExactEmpty,SD_primary,Missed_or_FP,Extra_metric_name,Extra_metric_val
+2A_WideDynamicRange,New_DSHP,500,300,1.0,0.0,0.0,FP_mean,0.0
+2A_WideDynamicRange,Old_EntryGap,500,300,0.4,3.5007049846589377e-15,3.0,FP_mean,0.0
+2B_ProportionalScaling_EmptySg,New_DSHP,500,300,1.0,0.0,0.0,Avg_Superset_Rejected,4.0
+2B_ProportionalScaling_EmptySg,Old_SVD,500,300,0.0,0.0,2.03,Avg_Superset_Rejected,0.0
